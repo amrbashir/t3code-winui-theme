@@ -8,7 +8,12 @@ function Read-Source([string] $Name) {
 
 # theme.json without its closing brace, ready for one more property
 $theme = (Read-Source 'theme.json') -replace '\n\}$', ','
-$css = (Read-Source 'theme.css') + "`n"
+# Match strings and escapes as well as block comments so their contents stay intact.
+$css = [regex]::Replace((Read-Source 'theme.css'), '(?s)/\*.*?(?:\*/|\z)|"(?:\\.|[^"\\])*"|''(?:\\.|[^''\\])*''|\\.', {
+    param($match)
+    if ($match.Value.StartsWith('/*')) { return '' }
+    return $match.Value
+}).TrimEnd("`n") + "`n"
 $css = $css.Replace('\', '\\').Replace('"', '\"').Replace("`t", '\t').Replace("`n", '\n')
 
 $json = $theme + "`n" + '  "css": "' + $css + '"' + "`n}`n"

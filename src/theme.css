@@ -67,6 +67,7 @@
   --w-layer-stroke-raw: rgba(0, 0, 0, .0578);
   --w-card-fill: rgba(255, 255, 255, .7);
   --w-card-fill-2: rgba(246, 246, 246, .5);
+  --w-settings-tile-fill: #FFFFFF;
   --w-card-stroke-raw: rgba(0, 0, 0, .0578);
   --w-divider-raw: rgba(0, 0, 0, .0803);
   --w-flyout-fill: #FCFCFC;
@@ -133,6 +134,7 @@
   --w-layer-stroke-raw: rgba(255, 255, 255, .06);
   --w-card-fill: rgba(255, 255, 255, .0512);
   --w-card-fill-2: rgba(255, 255, 255, .0326);
+  --w-settings-tile-fill: #353535;
   --w-card-stroke-raw: rgba(0, 0, 0, .2);
   --w-divider-raw: rgba(255, 255, 255, .0837);
   --w-flyout-fill: #2C2C2C;
@@ -744,6 +746,16 @@ div:has(> div > button[data-sidebar="menu-button"][data-size="icon"][data-slot="
       color: var(--w-text-disabled) !important;
       border-color: var(--w-ctrl-stroke-top) !important;
       opacity: 1 !important;
+    }
+
+    /* Destructive outline shares the standard button's shape and disabled state. */
+    &[class~="text-destructive-foreground"]:not(:disabled, [aria-disabled="true"]) {
+      color: var(--w-critical) !important;
+      border-color: var(--w-critical) !important;
+
+      &:is(:hover, :active, [data-pressed]) {
+        background: var(--w-critical-bg) !important;
+      }
     }
   }
 
@@ -1796,6 +1808,78 @@ div:has(> .settings-slider) > output {
 
   & [data-slot="settings-row"] + [data-slot="settings-row"] {
     border-top-color: var(--w-divider) !important;
+  }
+}
+
+/* Plain settings sections with their own cards. */
+section:is(#appearance, #scheduled-tasks) > [data-slot="settings-group"],
+section#archive > [data-slot="settings-group"]:has(> div > [data-slot="empty-media"]) {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+/* [fragile] PageEmptyState structure. The populated archive uses regular settings cards. */
+section#archive > [data-slot="settings-group"] > div:has(> [data-slot="empty-media"]) {
+  gap: 20px !important;
+  padding: 16px 12px !important;
+
+  & > [data-slot="empty-media"] {
+    color: var(--w-accent-text) !important;
+
+    & > [aria-hidden="true"] {
+      display: none !important;
+    }
+
+    & > div {
+      width: auto !important;
+      height: auto !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      color: inherit !important;
+    }
+
+    & > div::before {
+      display: none !important;
+    }
+
+    & svg {
+      width: 36px !important;
+      height: 36px !important;
+    }
+  }
+
+  & h2 {
+    font-size: 20px !important;
+    line-height: 28px !important;
+  }
+
+  & [class~="grid"] > [class~="bg-card/40"] {
+    background: var(--w-card-fill) !important;
+    border-color: var(--w-ctrl-stroke-top) !important;
+    border-radius: var(--w-radius-overlay) !important;
+    box-shadow: none !important;
+  }
+}
+
+/* [fragile] PageEmptyState card classes */
+section#scheduled-tasks [class~="grid"] > [class~="bg-card/40"] {
+  background-color: var(--w-settings-tile-fill) !important;
+  border-color: var(--w-ctrl-stroke-top) !important;
+  border-radius: var(--w-radius-overlay) !important;
+}
+
+/* [fragile] theme library data attribute and color scheme grid class */
+section#appearance :is([data-theme-library-card], [role="group"][class~="grid-cols-3"] > button[aria-pressed]) {
+  background-color: var(--w-settings-tile-fill) !important;
+  border-color: color-mix(in srgb, var(--w-strong-stroke) 45%, transparent) !important;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--w-accent) 8%, var(--w-settings-tile-fill)) !important;
+  }
+
+  &:is([aria-pressed="true"], [class~="bg-accent/30"]) {
+    background-color: color-mix(in srgb, var(--w-accent) 16%, var(--w-settings-tile-fill)) !important;
   }
 }
 
