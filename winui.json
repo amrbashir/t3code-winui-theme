@@ -2,6 +2,8 @@
   "version": 1,
   "name": "WinUI",
   "appearance": "dark",
+  "author": "amrbashir",
+  "description": "Windows 11 / WinUI 3 inspired theme",
   "canvas": "#282828",
   "accent": "#4CC2FF",
   "colors": {
