@@ -2,12 +2,29 @@
 
 A Windows 11 / WinUI 3 (Fluent) theme for [T3 Code](https://github.com/pingdotgg/t3code) on web and desktop, with dark and light variants.
 
-<p>
-  <a href="screenshots/home.png"><img src="screenshots/home.png" alt="Home" width="24%"></a>
-  <a href="screenshots/chat.png"><img src="screenshots/chat.png" alt="Chat" width="24%"></a>
-  <a href="screenshots/diff.png"><img src="screenshots/diff.png" alt="Chat with the diff panel open" width="24%"></a>
-  <a href="screenshots/settings.png"><img src="screenshots/settings.png" alt="Settings" width="24%"></a>
-</p>
+<table>
+  <tr>
+    <th>Variant</th>
+    <th>Home</th>
+    <th>Chat</th>
+    <th>Diff</th>
+    <th>Settings</th>
+  </tr>
+  <tr>
+    <th>WinUI</th>
+    <td><a href="screenshots/home.png"><img src="screenshots/home.png" alt="Home"></a></td>
+    <td><a href="screenshots/chat.png"><img src="screenshots/chat.png" alt="Chat"></a></td>
+    <td><a href="screenshots/diff.png"><img src="screenshots/diff.png" alt="Chat with the diff panel open"></a></td>
+    <td><a href="screenshots/settings.png"><img src="screenshots/settings.png" alt="Settings"></a></td>
+  </tr>
+  <tr>
+    <th><a href="#mica-variant-windows-11">WinUI Mica</a></th>
+    <td><a href="screenshots/home-mica.png"><img src="screenshots/home-mica.png" alt="Home, Mica variant"></a></td>
+    <td><a href="screenshots/chat-mica.png"><img src="screenshots/chat-mica.png" alt="Chat, Mica variant"></a></td>
+    <td><a href="screenshots/diff-mica.png"><img src="screenshots/diff-mica.png" alt="Chat with the diff panel open, Mica variant"></a></td>
+    <td><a href="screenshots/settings-mica.png"><img src="screenshots/settings-mica.png" alt="Settings, Mica variant"></a></td>
+  </tr>
+</table>
 
 ## Install
 
