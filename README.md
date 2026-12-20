@@ -23,16 +23,22 @@ t3 theme set winui.json
 
 The theme uses custom CSS, so it needs a recent version of T3 Code. Parts of it rely on T3 Code internals and may need updating after a release.
 
+## Mica variant (Windows 11)
+
+[`winui-mica.json`](winui-mica.json) drops the solid base color so the window's real Mica backdrop shows through the sidebar, title bar and chat, the way Windows apps look. Content panes keep WinUI's translucent layer; menus and dialogs stay solid.
+
+T3 Code paints an opaque window background, so this variant needs the [`t3code-mica`](windhawk/t3code-mica.wh.cpp) [Windhawk](https://windhawk.net) mod. The mod changes T3 Code's window setup in memory as it starts (transparent background color, Electron's `backgroundMaterial`), without touching any installed files. Without the mod, the variant shows black where Mica should be.
+
+1. In Windhawk, choose **Create a new mod**, paste [`windhawk/t3code-mica.wh.cpp`](windhawk/t3code-mica.wh.cpp), then **Compile** and **Enable** it.
+2. Install the theme: `t3 theme set winui-mica.json`.
+3. Restart T3 Code.
+
 ## Development
 
-Edit the styles in [`src/theme.css`](src/theme.css) and the name and colors in [`src/theme.json`](src/theme.json), then build `winui.json`:
+Edit the styles in [`src/theme.css`](src/theme.css) and the name and colors in [`src/theme.json`](src/theme.json), and the Mica overrides in [`src/mica.css`](src/mica.css), then build `winui.json` and `winui-mica.json`:
 
 ```powershell
 ./build.ps1
-```
-
-```bash
-./build.sh
 ```
 
 ## License

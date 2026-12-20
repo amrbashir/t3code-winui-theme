@@ -1,0 +1,25 @@
+/* =====================================================================
+   WinUI Mica variant (winui-mica.json)
+   Appended after theme.css. The window's own Mica backdrop replaces the
+   solid base color; layers keep their translucent WinUI fills, so they tint
+   the backdrop the same way they do in Windows apps. Menus, popovers and
+   dialogs keep their solid fills.
+
+   Needs the t3code-mica Windhawk mod (windhawk/): T3 Code otherwise paints
+   an opaque window background and the page shows black instead of Mica.
+   ===================================================================== */
+
+:root:not(.dark),
+.dark {
+  /* Content layer and the selected tab that joins it: the layer alone, no solid base under it */
+  --w-content-layer: var(--w-layer);
+  --w-solid-tertiary: var(--w-layer);
+}
+
+html,
+body,
+#root,
+button,
+[data-slot="sidebar-inner"] {
+  background: transparent !important;
+}
