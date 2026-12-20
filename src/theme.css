@@ -378,7 +378,9 @@ body,
 /* [fragile] internal hook */
 [data-right-panel-surface-content] {
   background: var(--w-content-layer) !important;
-  border-top: 1px solid var(--w-pane-edge) !important;
+  background-clip: padding-box !important;
+  /* Its top edge is drawn by the tab bar, which overlaps this row (see the tab bar below) */
+  border-top: 1px solid transparent !important;
   border-left: 0 !important;
   -webkit-mask-image: none !important;
   mask-image: none !important;
@@ -550,6 +552,31 @@ div:has(> div > button[data-sidebar="menu-button"][data-size="icon"][data-slot="
   margin-bottom: -1px !important;
 }
 
+/* The pane's top edge, drawn in the row the tab bar overlaps, in two pieces that stop at the selected
+   tab's flared feet. The tab never has to cover the edge, so its fill can be translucent. Each piece
+   runs 2px into a foot (the feet sit 4px outside the tab's border box) and ends under the curve's
+   opaque edge. Without a selected tab, the left piece spans the whole bar and the right one collapses. */
+/* [fragile] internal hook */
+[data-right-panel-tabbar]::before,
+[data-right-panel-tabbar]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 1px;
+  background: var(--w-pane-edge);
+  pointer-events: none;
+}
+
+[data-right-panel-tabbar]::before {
+  left: 0;
+  right: calc(anchor(--w-active-tab left, -2px) + 2px);
+}
+
+[data-right-panel-tabbar]::after {
+  left: calc(anchor(--w-active-tab right, 100%) + 2px);
+  right: 0;
+}
+
 /* [fragile] internal hook */
 [data-right-panel-tab-list] {
   & [data-slot="scroll-area-viewport"] > div {
@@ -661,12 +688,14 @@ div:has(> div > button[data-sidebar="menu-button"][data-size="icon"][data-slot="
     background: transparent;
   }
 
-  /* Selected: the content's fill with flared feet; its layer edge overlaps the neighbors' borders */
+  /* Selected: the content's fill with flared feet; its layer edge overlaps the neighbors' borders.
+     The feet cover the bottom 5px of the tab's sides, so the tab paints no border of its own: the outline
+     stops where the feet begin. Nothing is drawn twice, so the fill can be translucent. */
   & [data-active-tab="true"] {
+    anchor-name: --w-active-tab;
     z-index: 1;
     margin-inline: -1px !important;
     background: var(--w-solid-tertiary) padding-box !important;
-    border-color: var(--w-pane-edge) !important;
     color: var(--w-text) !important;
     font-weight: 600 !important;
 
@@ -674,19 +703,26 @@ div:has(> div > button[data-sidebar="menu-button"][data-size="icon"][data-slot="
     &::after {
       content: "";
       position: absolute;
-      bottom: 0;
-      width: 5px;
-      height: 5px;
+      pointer-events: none;
     }
 
+    /* Outline: top, rounded corners and sides, on the tab's border box */
     &::before {
-      left: -5px;
-      background: radial-gradient(circle at 0 0, transparent 4px, var(--w-pane-edge) 4px 5px, var(--w-solid-tertiary) 5px);
+      inset: -1px -1px 5px;
+      border: 1px solid var(--w-pane-edge);
+      border-bottom: 0;
+      border-radius: var(--w-radius-overlay) var(--w-radius-overlay) 0 0;
     }
 
+    /* Feet, over the sides' last 5px */
     &::after {
+      left: -5px;
       right: -5px;
-      background: radial-gradient(circle at 100% 0, transparent 4px, var(--w-pane-edge) 4px 5px, var(--w-solid-tertiary) 5px);
+      bottom: 0;
+      height: 5px;
+      background:
+        radial-gradient(circle at 0 0, transparent 4px, var(--w-pane-edge) 4px 5px, var(--w-solid-tertiary) 5px) left / 5px 5px no-repeat,
+        radial-gradient(circle at 100% 0, transparent 4px, var(--w-pane-edge) 4px 5px, var(--w-solid-tertiary) 5px) right / 5px 5px no-repeat;
     }
   }
 }
